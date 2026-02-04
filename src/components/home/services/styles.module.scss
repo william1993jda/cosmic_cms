@@ -1,0 +1,134 @@
+.containerAbout {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 34px 0;
+    padding-top: 54px;
+
+    @media (min-width: 640px) {
+        flex-direction: row;
+        gap: 34px;
+    }
+}
+
+.innerAbout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+
+    @media (min-width: 768px) {
+        p {
+            max-width: 80%;
+            align-self: flex-start;
+        }
+    }
+
+    .title {
+        font-size: 34px;
+        color: #121212;
+
+
+        @media (min-width: 640px) {
+            align-self: flex-start;
+        }
+    }
+
+    p {
+        line-height: 150%;
+    }
+
+}
+
+.bannerAbout {
+    position: relative;
+    width: 300px;
+    height: 350px;
+
+    @media (min-width: 768px) {
+        width: 600px;
+        height: 400px;
+    }
+}
+
+.imageAbout {
+    object-fit: cover;
+    width: 300;
+    height: 3540px;
+    border-radius: 8px;
+}
+
+.servicesTitle {
+    text-transform: uppercase;
+    font-size: 24px;
+    color: #121212;
+    margin: 40px 0 24x 0;
+    text-align: center;
+}
+
+.services {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    // max-width: 280px;
+    text-align: center;
+
+    p {
+        text-align: center;
+        margin: 8px 0;
+        font-size: 18px;
+        transition: all 0.4s;
+    }
+}
+
+.innerService {
+    position: relative;
+    width: 295px;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.innerService:hover {
+    .imageService {
+        transform: scale(1.2);
+    }
+
+    +p {
+        font-weight: bold;
+    }
+}
+
+.imageService {
+    object-fit: cover;
+    border-radius: 8px;
+    width: 280px;
+    height: 350px;
+    transition: all 0.3s;
+}
+
+@media (min-width: 640px) {
+    .services {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .innerService {
+        height: 200px;
+    }
+
+    .servicesTitle {
+        margin: 60px 0 40px 0;
+        font-size: 30px;
+    }
+}
