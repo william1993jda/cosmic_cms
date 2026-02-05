@@ -17,6 +17,9 @@ export function Services({ object }: HomeProps) {
                         src={object.metadata.about.banner.url}
                         alt="Imagem ilustrativa sobre a DevMotors"
                         fill={true}
+                        quality={100}
+                        priority={true}
+                        sizes="(max-width: 480px), (max-width: 1024px) 75w, 50vw"
                     />
                 </div>
             </section>
@@ -33,6 +36,9 @@ export function Services({ object }: HomeProps) {
                                     src={service.image.url}
                                     alt="Imagem ilustrativa sobre os serviços"
                                     fill={true}
+                                    quality={100}
+                                    priority={true}
+                                    sizes="(max-width: 480px), (max-width: 1024px) 75w, 50vw"
                                 />
                             </div>
                             <p>{service.description}</p>

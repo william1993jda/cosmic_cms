@@ -5,9 +5,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'cdn.cosmicjs.com'
+        hostname: 'cdn.cosmicjs.com',
       },
     ],
+    qualities: [75, 100],
   }
 };
 

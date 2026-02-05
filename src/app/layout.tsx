@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.scss";
-import "animate.css";
 import { Header } from "@/components/header";
 import { ArrowUpFromDot } from "lucide-react";
 
@@ -30,8 +29,12 @@ export default function RootLayout({
     <html lang="pt-BR">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Header />
+
         {children}
 
+        <p className="footerGlobal">
+          Todos os direitos reservados. &copy; @{new Date().getFullYear()}
+        </p>
         <div className="scrollToTop">
           <Link href="/#top">
             <ArrowUpFromDot size={32} />

@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 export async function getDataHome() {
     try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_URL}/objects/6966cb0e40088e3d7696de9a?pretty=true&read_key=${process.env.READ_KEY}&depth=1&props=slug,title,metadata,type`, {
@@ -59,6 +61,7 @@ export async function getItemBySlug(itemSlug: string) {
 
         return res.json();
     } catch (error) {
-        throw new Error("Failed get item by slug");
+        console.error(error);
+        redirect('/');
     }
 }

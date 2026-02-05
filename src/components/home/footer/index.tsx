@@ -52,9 +52,9 @@ export function Footer({ object }: HomeProps) {
                 <Phone size={28} color="#fff" />
                 {object.metadata.cta_button.title}
             </a>
-            <p className={styles.copy}>
+            {/* <p className={styles.copy}>
                 Todos os direitos reservados. &copy; {object.title} @{new Date().getFullYear()}
-            </p>
+            </p> */}
         </footer>
     );
 }

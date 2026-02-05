@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import styles from './styles.module.scss';
-import {ReactNode} from 'react';
+import { ReactNode } from 'react';
 
 interface HeroProps {
     heading: string;
@@ -29,9 +29,10 @@ export function Hero({ heading, bannerUrl, buttonUrl, buttonTitle, icon }: HeroP
                     className={styles.banner}
                     src={bannerUrl}
                     alt={heading}
-                    priority
                     quality={100}
                     fill={true}
+                    priority={true}
+                    sizes="(max-width: 480px), (max-width: 1024px) 75w, 50vw"
                 />
             </div>
 
