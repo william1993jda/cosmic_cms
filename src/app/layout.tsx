@@ -18,6 +18,42 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "DevMotors - sua oficina especializada",
   description: "Oficinas de carros especializadas em diversas marcas e modelos.",
+  keywords: [
+    "oficina de carros",
+    "manutenção automotiva",
+    "reparação de veículos",
+    "serviços automotivos",
+    "oficina especializada",
+    "mecânica de carros",
+    "diagnóstico automotivo",
+    "troca de óleo",
+    "alinhamento e balanceamento",
+    "revisão de veículos",
+    "conserto de motores",
+    "suspensão e freios",
+    "instalação de acessórios automotivos",
+    "oficina multimarca",
+    "atendimento personalizado",
+  ],
+  authors: [{ name: "DevMotors", url: "https://devmotors.com.br" }],
+  openGraph: {
+    title: "DevMotors - sua oficina especializada",
+    description:
+      "Oficinas de carros especializadas em diversas marcas e modelos.",
+    url: "https://devmotors.com.br",
+    siteName: "DevMotors",
+    images: [`${process.env.NEXT_PUBLIC_IMG_URL}/logo.jpg`],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: true
+    },
+  },
 };
 
 export default function RootLayout({
