@@ -5,6 +5,38 @@ import { Hero } from '@/components/hero'
 import { Phone } from 'lucide-react'
 import { Container } from '@/components/container'
 import Image from 'next/image'
+import { Metadata } from 'next';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+
+    try {
+        const { objects }: PostProps = await getItemBySlug((await params).slug)
+            .catch(() => {
+                return {
+                    title: 'DevMotors - sua oficina especializada',
+                    description: 'Oficinas de carros especializadas em diversas marcas e modelos.'
+                }
+            })
+
+        return {
+            title: objects[0].title,
+            description: objects[0].metadata.description.text,
+            openGraph: {
+                title: objects[0].title,
+                description: objects[0].metadata.description.text,
+                url: `https://devmotors.com.br/post/${objects[0].slug}`,
+                siteName: "DevMotors",
+                images: [objects[0].metadata.banner.url],
+            },
+        }
+
+    } catch (error) {
+        return {
+            title: 'DevMotDevMotors - sua oficina especializada',
+            description: 'Oficinas de carros especializadas em diversas marcas e modelos.'
+        }
+    }
+}
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
     const { objects }: PostProps = await getItemBySlug((await params).slug)
@@ -41,7 +73,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
                     <div className={styles.bannerAbout}>
                         <Image
-                        src={objects[0].metadata.description.banner.url}
+                            src={objects[0].metadata.description.banner.url}
                             className={styles.image}
                             alt={objects[0].title}
                             quality={100}
